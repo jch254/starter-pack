@@ -37,7 +37,7 @@ export async function fetchBooks(idToken: string): Promise<Map<string, Book>> {
     return books
       .reduce(
         (returnedBooks: Map<string, Book>, book: Book) => {
-          returnedBooks.set(book.id, book);
+          returnedBooks.set(book.id, { ...book, img: require(`./books/images/${book.img}`) });
 
           return returnedBooks;
         },
